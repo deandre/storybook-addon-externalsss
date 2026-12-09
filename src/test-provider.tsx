@@ -22,6 +22,12 @@ export function registerTestProvider(api: manager.API, controller: ScanControlle
     type: manager.types.experimental_TEST_PROVIDER,
     clear: connection.clear,
     render: () => <ResourceTestProvider api={api} openResults={openResults} />,
+    sidebarContextMenu: ({ context }) =>
+      context.type === 'story' && statuses.getAll()[context.id]?.[RESOURCE_STATUS_ID] ? (
+        <button type="button" onClick={openResults}>
+          View resource scan results
+        </button>
+      ) : null,
   });
   let disposed = false;
   return () => {

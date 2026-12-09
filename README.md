@@ -1,6 +1,6 @@
 # <picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo/externalsss-symbol-dark.svg"><img src="assets/logo/externalsss-symbol.svg" alt="" width="42" height="42"></picture> Externalsss
 
-Externalsss is an addon for Storybook 9 and 10. It checks local stories for resources that could make visual tests inconsistent. Open the **Externalsss** panel and choose **Run scan**. The addon visits each story in a hidden preview, leaving your selected story and visible Canvas in place.
+Externalsss is an addon for Storybook 9, 10, and 11. It checks local stories for resources that could make visual tests inconsistent. Open the **Externalsss** panel and choose **Run scan**. The addon visits each story in a hidden preview, leaving your selected story and visible Canvas in place.
 
 The scan reports four kinds of findings:
 
@@ -38,7 +38,7 @@ Open Storybook, select a demo story, and open **Externalsss**. The demo has loca
 
 ## Install in another Storybook
 
-In a Storybook 9 or 10 project using Node.js 26.13.0 or newer within Node 26, install the addon with npm:
+In a Storybook 9, 10, or 11 project using Node.js 26.13.0 or newer within Node 26, install the addon with npm:
 
 ```sh
 npm install -D storybook-addon-externalsss
@@ -152,7 +152,7 @@ Composed scans exchanged about 0.60–0.62 MB of serialized bridge payloads per 
 
 `test:composition` checks bridge trust, message validation, connection failures, and independent reports for catalogs with identical story IDs. It uses the built demo and port 6150.
 
-`test:compatibility` builds the demo and uses port 6150 for the composition host. It packs the addon and installs it in temporary Storybook 9 and 10 projects. It covers React 18, React 19, Vue without React, Vite, and Webpack in development and static builds. The checks include composed catalogs, cancellation, retries, hosting subpaths, and custom preview URLs. Set `EXTERNALSSS_COMPAT_CASE` to a case name from `scripts/compatibility-test.mjs` to run one combination. CI runs each combination separately.
+`test:compatibility` builds the demo and uses port 6150 for the composition host. It packs the addon and installs it in temporary Storybook 9, 10, and 11 projects. It covers React 18, React 19, Vue without React, Vite, and Webpack in development and static builds. The checks include composed catalogs, cancellation, retries, hosting subpaths, and custom preview URLs. Set `EXTERNALSSS_COMPAT_CASE` to a case name from `scripts/compatibility-test.mjs` to run one combination. CI runs each combination separately.
 
 ## Releasing
 

@@ -9,7 +9,7 @@ permissions:
 jobs:
   checks:
     name: Checks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
@@ -32,7 +32,7 @@ jobs:
 
   compatibility:
     name: Compatibility (${{ matrix.fixture }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -44,6 +44,7 @@ jobs:
           - 10.6.0-react19-vite
           - 10.latest-vue-vite
           - 10.latest-react18-webpack
+          - 11.0-react19-vite
     steps:
       - uses: actions/checkout@v6
       - uses: pnpm/action-setup@v6

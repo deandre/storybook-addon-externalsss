@@ -17,6 +17,7 @@ const cases = [
   { name: '10.6.0-react19-vite', version: '10.6.0', framework: 'react-vite', react: '19.2.0' },
   { name: '10.latest-vue-vite', version: '10.6.1', framework: 'vue3-vite' },
   { name: '10.latest-react18-webpack', version: '10.6.1', framework: 'react-webpack5', react: '18.3.1' },
+  { name: '11.0-react19-vite', version: '11.0.3', framework: 'react-vite', react: '19.2.0', typescript: '6.0.3' },
 ];
 const selected = process.env.EXTERNALSSS_COMPAT_CASE;
 assert(!selected || cases.some(({ name }) => name === selected), `Unknown compatibility case: ${selected}`);
@@ -34,7 +35,7 @@ assert.match(manager, /import React.*from "react"/);
 assert.match(manager, /React\.createElement/);
 const metadata = JSON.parse(execFileSync('tar', ['-xOf', tarball, 'package/package.json'], { encoding: 'utf8' }));
 assert.equal(metadata.peerDependencies.react, undefined);
-assert.equal(metadata.peerDependencies.storybook, '^9.0.0 || ^10.0.0');
+assert.equal(metadata.peerDependencies.storybook, '^9.0.0 || ^10.0.0 || ^11.0.0');
 assert.equal(metadata.engines.node, '>=26.13.0 <27');
 console.log('PASS packed manager uses external React without JSX runtime or React peer');
 
@@ -99,7 +100,7 @@ async function smoke(browser, base, customPreview, reactHost) {
     assert.equal(page.url(), initialUrl);
     assert.equal(await page.locator('#storybook-preview-iframe').getAttribute('src'), initialCanvas);
 
-    await page.locator('button[title="theme"], button[aria-label="theme dark"]').click();
+    await page.locator('button[title="theme"], button[aria-label="theme dark"], button[aria-label="dark dark"]').click();
     await page.getByText('light', { exact: true }).click();
     await page.waitForFunction(() => new URLSearchParams(location.search).get('globals') !== 'theme:dark');
     if (reactHost) await page.frameLocator('#storybook-preview-iframe').getByText('Changed light').waitFor();
@@ -276,6 +277,7 @@ try {
     if (fixture.react) Object.assign(dependencies, { react: fixture.react, 'react-dom': fixture.react });
     else dependencies.vue = '3.5.24';
     if (fixture.framework.endsWith('vite')) dependencies.vite = '6.3.6';
+    if (fixture.typescript) dependencies.typescript = fixture.typescript;
     await writeFile(join(directory, 'package.json'), JSON.stringify({ private: true, type: 'module', dependencies }));
     await writeFile(join(directory, '.storybook/main.js'), `export default { stories: ['../*.stories.js'], addons: [{ name: 'storybook-addon-externalsss', options: { trustedManagerOrigins: ['http://127.0.0.1:6150'] } }], framework: '@storybook/${fixture.framework}', refs: { nested: { title: 'Nested', url: 'http://127.0.0.1:6150' } } };`);
     await writeFile(join(directory, '.storybook/preview.js'), `export default { initialGlobals: { theme: 'light' }, globalTypes: { theme: { toolbar: { items: ['light', 'dark'] } } } };`);
@@ -304,7 +306,7 @@ export const Third = {};
     const reservation = createServer();
     const origin = await listen(reservation);
     await new Promise((resolve) => reservation.close(resolve));
-    const child = spawn(process.execPath, [storybookBin, 'dev', '-p', new URL(origin).port, '--ci', '--no-open'], {
+    const child = spawn(process.execPath, [storybookBin, 'dev', '-p', new URL(origin).port, '--ci'], {
       cwd: directory, stdio: 'inherit', env: { ...process.env, STORYBOOK_DISABLE_TELEMETRY: '1' },
     });
     try { await waitForServer(origin, child); await testProviderCheck(browser, `${origin}/`, 'compatibility--first'); await smoke(browser, `${origin}/`, undefined, Boolean(fixture.react)); await composedScan(browser, `${origin}/`); }
