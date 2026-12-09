@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/deandre/storybook-addon-externalsss/compare/v0.4.0...v0.4.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* support storybook 11 ([#22](https://github.com/deandre/storybook-addon-externalsss/issues/22)) ([c6f3ec2](https://github.com/deandre/storybook-addon-externalsss/commit/c6f3ec26b16510866b2c5d3ffce589733c444b74))
+
 ## [0.4.0](https://github.com/deandre/storybook-addon-externalsss/compare/v0.3.0...v0.4.0) (2026-10-30)
 
 
