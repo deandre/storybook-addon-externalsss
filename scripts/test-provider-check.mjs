@@ -25,7 +25,9 @@ export async function testProviderCheck(browser, base, storyId) {
     const row = page.locator(`[data-item-id="${storyId}"][data-nodetype="story"]`);
     await row.hover();
     await row.getByTestId('context-menu').click();
-    await page.getByLabel(`Test status for ${statuses[storyId][statusId].title}: ${statuses[storyId][statusId].value}`, { exact: true }).click();
+    const status = statuses[storyId][statusId];
+    await page.getByLabel(`Test status for ${status.title}: ${status.value}`, { exact: true })
+      .or(page.getByRole('button', { name: 'View resource scan results', exact: true })).first().click();
     await page.getByRole('button', { name: 'Download JSON' }).waitFor();
 
     await page.locator('.externalsss').getByRole('button', { name: /^All/, pressed: true }).waitFor();
